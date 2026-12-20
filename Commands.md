@@ -10,7 +10,8 @@ formats (the only parser is `ParseGetVer`).
 ## Sources
 
 Read on 2026-12-20 from the Teltonika wiki. The FMB family set (69 commands) is
-the same text on all five FMB pages.
+the same text on all eight FMB pages, filtered per command by the hardware list
+of each command.
 
 | Page | Revision |
 |------|----------|
@@ -20,6 +21,9 @@ the same text on all five FMB pages.
 | <https://wiki.teltonika-gps.com/view/FMC920_SMS/GPRS_Commands> | oldid=118561 |
 | <https://wiki.teltonika-gps.com/view/FMC125_SMS/GPRS_Commands> | oldid=58579 |
 | <https://wiki.teltonika-gps.com/view/FMC130_SMS/GPRS_Commands> | oldid=110137 |
+| <https://wiki.teltonika-gps.com/view/FMB130_SMS/GPRS_Commands> | oldid=58565 |
+| <https://wiki.teltonika-gps.com/view/FMC150_SMS/GPRS_Commands> | oldid=115855 |
+| <https://wiki.teltonika-gps.com/view/FMM001_SMS/GPRS_Commands> | oldid=58583 |
 
 ## How commands are sent
 
@@ -60,7 +64,9 @@ FMB140. Those hardware limits are documentation only and are not enforced.
 | Model | Commands | Rule |
 |-------|----------|------|
 | `ModelFMC640` | 40 | The FMC640 set |
-| `ModelFMC125`, `ModelFMC130` | 63 | FMB family set minus `go2sleep`, `oemreset`, `lvcansetting`, `lvcanrefresh`, `lvcanreset`, `lvcancheck` |
+| `ModelFMB130`, `ModelFMC125`, `ModelFMC130` | 63 | FMB family set minus `go2sleep`, `oemreset`, `lvcansetting`, `lvcanrefresh`, `lvcanreset`, `lvcancheck` |
+| `ModelFMC150` | 45 | FMB family set minus `setdigout`, `cleardigoutprio`, `setigndigout`, `battery`, the 18 CAN adapter commands, `go2sleep` and `oemreset` |
+| `ModelFMM001` | 46 | FMB family set minus `setdigout`, `cleardigoutprio`, `setigndigout`, the 18 CAN adapter commands, `go2sleep` and `oemreset` |
 | `ModelFMB920`, `ModelFMC920` | 49 | FMB family set minus the 18 CAN adapter commands, `go2sleep` and `oemreset` |
 | `ModelGeneric`, `ModelAuto`, any other model | 85 | Everything: the device is unknown. Where the syntax differs, the FMB family syntax is used |
 
@@ -69,93 +75,93 @@ Every command answers except `cpureset` and `getrecord` (both families) and
 
 "x" means supported; "x (no response)" means supported but the device does not answer. The syntax shown is the FMB family form.
 
-| Command | Section | FMC640 | FMC920 | FMB920 | FMC125 | FMC130 | Generic |
-|---------|---------|--------|--------|--------|--------|--------|---------|
-| `getinfo` | common | x | x | x | x | x | x |
-| `getver` | common | x | x | x | x | x | x |
-| `getstatus` | common | x | x | x | x | x | x |
-| `getgps` | common | x | x | x | x | x | x |
-| `getio` | common | x | x | x | x | x | x |
-| `ggps` | common |   | x | x | x | x | x |
-| `readio #` | common | x | x | x | x | x | x |
-| `cpureset` | common | x (no response) | x (no response) | x (no response) | x (no response) | x (no response) | x (no response) |
-| `fwstats` | common |   | x | x | x | x | x |
-| `getrecord` | common | x (no response) | x (no response) | x (no response) | x (no response) | x (no response) | x (no response) |
-| `getimeiccid #` | common | x | x | x | x | x | x |
-| `getimsi` | common |   | x | x | x | x | x |
-| `getops` | common |   | x | x | x | x | x |
-| `allver` | common |   | x | x | x | x | x |
-| `getparam #[;#;#]` | common | x | x | x | x | x | x |
-| `setparam #:#[;#:#...]` | common | x | x | x | x | x | x |
-| `flush IMEI,APN,LOGIN,PASS,IP,PORT,MODE` | common | x | x | x | x | x | x |
-| `countrecs` | common |   | x | x | x | x | x |
-| `web_connect` | common | x | x | x | x | x | x |
-| `deleterecords` | common | x | x | x | x | x | x |
-| `setdigout ## Y1 Y2 Z1 Z2` | common | x | x | x | x | x | x |
-| `cleardigoutprio ###` | common |   | x | x | x | x | x |
-| `setigndigout ### Y1 Y2 Y3` | common |   | x | x | x | x | x |
-| `battery` | common |   | x | x | x | x | x |
-| `wdlog` | common |   | x | x | x | x | x |
-| `defaultcfg` | common | x | x | x | x | x | x |
-| `setkey <old> <new>` | common |   | x | x | x | x | x |
-| `delkey <old>` | common |   | x | x | x | x | x |
-| `bbread [#]` | common |   | x | x | x | x | x |
-| `bbinfo [#]` | common |   | x | x | x | x | x |
-| `sdformat` | common |   | x | x | x | x | x |
-| `btgetlist #` | bluetooth |   | x | x | x | x | x |
-| `btscan` | bluetooth |   | x | x | x | x | x |
-| `btvisible #` | bluetooth |   | x | x | x | x | x |
-| `btrelease [#]` | bluetooth |   | x | x | x | x | x |
-| `btunpair all|<MAC>` | bluetooth |   | x | x | x | x | x |
-| `fc_reset` | features |   | x | x | x | x | x |
-| `towingreact` | features |   | x | x | x | x | x |
-| `auto_calibrate:get` | features |   | x | x | x | x | x |
-| `odoset:#` | features | x | x | x | x | x | x |
-| `odoget` | features | x | x | x | x | x | x |
-| `go2sleep` | features |   |   |   |   |   | x |
-| `on_demand_trackingX` | features | x | x | x | x | x | x |
-| `obdinfo` | obd |   | x | x | x | x | x |
-| `oemobdinfo` | obd |   | x | x | x | x | x |
-| `faultcodes` | obd |   | x | x | x | x | x |
-| `cleardtc` | obd |   | x | x | x | x | x |
-| `oemreset` | obd |   |   |   |   |   | x |
-| `getvin` | obd |   | x | x | x | x | x |
-| `obdoemdatasource:get:#` | obd |   | x | x | x | x | x |
-| `obdoemdatasource:set:#:#` | obd |   | x | x | x | x | x |
-| `lvcansetprog #` | can | x |   |   | x | x | x |
-| `lvcangetprog` | can | x |   |   | x | x | x |
-| `lvcangetinfo` | can | x |   |   | x | x | x |
-| `lvcansimpletacho 0|1` | can | x (no response) |   |   | x | x | x |
-| `lvcanclear 0|1|2` | can | x |   |   | x | x | x |
-| `lvcanfaultcodes` | can |   |   |   | x | x | x |
-| `lvcanopenalldoors` | can |   |   |   | x | x | x |
-| `lvcanclosealldoors` | can |   |   |   | x | x | x |
-| `lvcanopentrunk` | can |   |   |   | x | x | x |
-| `lvcanblockengine` | can |   |   |   | x | x | x |
-| `lvcanunblockengine` | can |   |   |   | x | x | x |
-| `lvcanturninglights` | can |   |   |   | x | x | x |
-| `lvcanhorn` | can |   |   |   | x | x | x |
-| `lvcansetting:#,#` | can |   |   |   |   |   | x |
-| `lvcanrefresh` | can |   |   |   |   |   | x |
-| `lvcanreset` | can |   |   |   |   |   | x |
-| `lvcancheck` | can |   |   |   |   |   | x |
-| `lvcandtcclear` | can |   |   |   | x | x | x |
-| `getcfgtime` | common | x |   |   |   |   | x |
-| `getnmeainfo` | common | x |   |   |   |   | x |
-| `can_info` | common | x |   |   |   |   | x |
-| `tachocheck` | common | x |   |   |   |   | x |
-| `tacho_connect` | common | x |   |   |   |   | x |
-| `banlist` | common | x |   |   |   |   | x |
-| `crashlog` | common | x |   |   |   |   | x |
-| `delete_all_sms` | common | x |   |   |   |   | x |
-| `braminfo` | common | x |   |   |   |   | x |
-| `getgnss` | common | x |   |   |   |   | x |
-| `resetlimits` | common | x |   |   |   |   | x |
-| `getlimits` | common | x |   |   |   |   | x |
-| `scanfms` | common | x |   |   |   |   | x |
-| `scanevfms` | common | x |   |   |   |   | x |
-| `klinecheck` | common | x |   |   |   |   | x |
-| `odinfo` | features | x |   |   |   |   | x |
+| Command | Section | FMC640 | FMC920 | FMB920 | FMC125 | FMC130 | FMB130 | FMC150 | FMM001 | Generic |
+|---------|---------|--------|--------|--------|--------|--------|--------|--------|--------|--------|
+| `getinfo` | common | x | x | x | x | x | x | x | x | x |
+| `getver` | common | x | x | x | x | x | x | x | x | x |
+| `getstatus` | common | x | x | x | x | x | x | x | x | x |
+| `getgps` | common | x | x | x | x | x | x | x | x | x |
+| `getio` | common | x | x | x | x | x | x | x | x | x |
+| `ggps` | common |   | x | x | x | x | x | x | x | x |
+| `readio #` | common | x | x | x | x | x | x | x | x | x |
+| `cpureset` | common | x (no response) | x (no response) | x (no response) | x (no response) | x (no response) | x (no response) | x (no response) | x (no response) | x (no response) |
+| `fwstats` | common |   | x | x | x | x | x | x | x | x |
+| `getrecord` | common | x (no response) | x (no response) | x (no response) | x (no response) | x (no response) | x (no response) | x (no response) | x (no response) | x (no response) |
+| `getimeiccid #` | common | x | x | x | x | x | x | x | x | x |
+| `getimsi` | common |   | x | x | x | x | x | x | x | x |
+| `getops` | common |   | x | x | x | x | x | x | x | x |
+| `allver` | common |   | x | x | x | x | x | x | x | x |
+| `getparam #[;#;#]` | common | x | x | x | x | x | x | x | x | x |
+| `setparam #:#[;#:#...]` | common | x | x | x | x | x | x | x | x | x |
+| `flush IMEI,APN,LOGIN,PASS,IP,PORT,MODE` | common | x | x | x | x | x | x | x | x | x |
+| `countrecs` | common |   | x | x | x | x | x | x | x | x |
+| `web_connect` | common | x | x | x | x | x | x | x | x | x |
+| `deleterecords` | common | x | x | x | x | x | x | x | x | x |
+| `setdigout ## Y1 Y2 Z1 Z2` | common | x | x | x | x | x | x |   |   | x |
+| `cleardigoutprio ###` | common |   | x | x | x | x | x |   |   | x |
+| `setigndigout ### Y1 Y2 Y3` | common |   | x | x | x | x | x |   |   | x |
+| `battery` | common |   | x | x | x | x | x |   | x | x |
+| `wdlog` | common |   | x | x | x | x | x | x | x | x |
+| `defaultcfg` | common | x | x | x | x | x | x | x | x | x |
+| `setkey <old> <new>` | common |   | x | x | x | x | x | x | x | x |
+| `delkey <old>` | common |   | x | x | x | x | x | x | x | x |
+| `bbread [#]` | common |   | x | x | x | x | x | x | x | x |
+| `bbinfo [#]` | common |   | x | x | x | x | x | x | x | x |
+| `sdformat` | common |   | x | x | x | x | x | x | x | x |
+| `btgetlist #` | bluetooth |   | x | x | x | x | x | x | x | x |
+| `btscan` | bluetooth |   | x | x | x | x | x | x | x | x |
+| `btvisible #` | bluetooth |   | x | x | x | x | x | x | x | x |
+| `btrelease [#]` | bluetooth |   | x | x | x | x | x | x | x | x |
+| `btunpair all|<MAC>` | bluetooth |   | x | x | x | x | x | x | x | x |
+| `fc_reset` | features |   | x | x | x | x | x | x | x | x |
+| `towingreact` | features |   | x | x | x | x | x | x | x | x |
+| `auto_calibrate:get` | features |   | x | x | x | x | x | x | x | x |
+| `odoset:#` | features | x | x | x | x | x | x | x | x | x |
+| `odoget` | features | x | x | x | x | x | x | x | x | x |
+| `go2sleep` | features |   |   |   |   |   |   |   |   | x |
+| `on_demand_trackingX` | features | x | x | x | x | x | x | x | x | x |
+| `obdinfo` | obd |   | x | x | x | x | x | x | x | x |
+| `oemobdinfo` | obd |   | x | x | x | x | x | x | x | x |
+| `faultcodes` | obd |   | x | x | x | x | x | x | x | x |
+| `cleardtc` | obd |   | x | x | x | x | x | x | x | x |
+| `oemreset` | obd |   |   |   |   |   |   |   |   | x |
+| `getvin` | obd |   | x | x | x | x | x | x | x | x |
+| `obdoemdatasource:get:#` | obd |   | x | x | x | x | x | x | x | x |
+| `obdoemdatasource:set:#:#` | obd |   | x | x | x | x | x | x | x | x |
+| `lvcansetprog #` | can | x |   |   | x | x | x |   |   | x |
+| `lvcangetprog` | can | x |   |   | x | x | x |   |   | x |
+| `lvcangetinfo` | can | x |   |   | x | x | x |   |   | x |
+| `lvcansimpletacho 0|1` | can | x (no response) |   |   | x | x | x |   |   | x |
+| `lvcanclear 0|1|2` | can | x |   |   | x | x | x |   |   | x |
+| `lvcanfaultcodes` | can |   |   |   | x | x | x |   |   | x |
+| `lvcanopenalldoors` | can |   |   |   | x | x | x |   |   | x |
+| `lvcanclosealldoors` | can |   |   |   | x | x | x |   |   | x |
+| `lvcanopentrunk` | can |   |   |   | x | x | x |   |   | x |
+| `lvcanblockengine` | can |   |   |   | x | x | x |   |   | x |
+| `lvcanunblockengine` | can |   |   |   | x | x | x |   |   | x |
+| `lvcanturninglights` | can |   |   |   | x | x | x |   |   | x |
+| `lvcanhorn` | can |   |   |   | x | x | x |   |   | x |
+| `lvcansetting:#,#` | can |   |   |   |   |   |   |   |   | x |
+| `lvcanrefresh` | can |   |   |   |   |   |   |   |   | x |
+| `lvcanreset` | can |   |   |   |   |   |   |   |   | x |
+| `lvcancheck` | can |   |   |   |   |   |   |   |   | x |
+| `lvcandtcclear` | can |   |   |   | x | x | x |   |   | x |
+| `getcfgtime` | common | x |   |   |   |   |   |   |   | x |
+| `getnmeainfo` | common | x |   |   |   |   |   |   |   | x |
+| `can_info` | common | x |   |   |   |   |   |   |   | x |
+| `tachocheck` | common | x |   |   |   |   |   |   |   | x |
+| `tacho_connect` | common | x |   |   |   |   |   |   |   | x |
+| `banlist` | common | x |   |   |   |   |   |   |   | x |
+| `crashlog` | common | x |   |   |   |   |   |   |   | x |
+| `delete_all_sms` | common | x |   |   |   |   |   |   |   | x |
+| `braminfo` | common | x |   |   |   |   |   |   |   | x |
+| `getgnss` | common | x |   |   |   |   |   |   |   | x |
+| `resetlimits` | common | x |   |   |   |   |   |   |   | x |
+| `getlimits` | common | x |   |   |   |   |   |   |   | x |
+| `scanfms` | common | x |   |   |   |   |   |   |   | x |
+| `scanevfms` | common | x |   |   |   |   |   |   |   | x |
+| `klinecheck` | common | x |   |   |   |   |   |   |   | x |
+| `odinfo` | features | x |   |   |   |   |   |   |   | x |
 
 ## Argument differences
 
