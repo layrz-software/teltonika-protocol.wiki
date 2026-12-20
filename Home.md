@@ -8,5 +8,6 @@ The library only encodes and decodes. It has no TCP or UDP server, and its struc
 
 - [[Commands]]: the catalog of GPRS commands, which models support them and how to build them.
 - [[Compatibility list|Compatibility-list]]: the models tested on real devices.
+- [[How to implement|How-to-implement]]: a minimal TCP and UDP server, step by step.
 
 Source code and API reference: <https://github.com/layrz-software/teltonika-protocol> and <https://pkg.go.dev/github.com/layrz-software/teltonika-protocol>.
