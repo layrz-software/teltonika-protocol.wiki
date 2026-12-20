@@ -1,2 +1,3 @@
 - [[Home]]
 - [[Commands]]
+- [[Compatibility list|Compatibility-list]]
